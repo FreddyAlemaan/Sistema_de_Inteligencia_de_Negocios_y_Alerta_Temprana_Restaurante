@@ -83,7 +83,7 @@ export interface Alerta {
   id: number
   regla_id: number
   tipo: string
-  entidad_tipo: 'lote' | 'insumo' | 'proveedor' | 'comanda'
+  entidad_tipo: 'lote' | 'insumo' | 'proveedor' | 'comanda' | 'cocina'
   entidad_id: number
   valor: number | null
   umbral: number | null
@@ -104,6 +104,19 @@ export const NOMBRE_TIPO_ALERTA: Record<string, string> = {
   SOBRESTOCK: 'Sobrestock',
   SOBRECOMPRA: 'Sobrecompra',
   SERVICIO_LENTO: 'Servicio lento',
+  SATURACION_COCINA: 'Saturación de cocina',
+}
+
+/** Fila de la tabla regla: reglas del motor y parámetros que ajusta el gerente. */
+export interface Regla {
+  id: number
+  codigo: string
+  nombre: string
+  tipo: 'BASE' | 'ENCADENADA' | 'PARAMETRO'
+  umbral: number | null
+  severidad_base: Severidad | null
+  ventana_supresion_min: number
+  activa: boolean
 }
 
 export interface ResumenMotor {

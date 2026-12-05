@@ -24,6 +24,7 @@ import { PaginaInicioSesion } from '@/paginas/inicio-sesion'
 import { PaginaPedido } from '@/paginas/pedido'
 import { PaginaPerfiles } from '@/paginas/perfiles'
 import { PaginaRegistro } from '@/paginas/registro'
+import { PaginaReglas } from '@/paginas/reglas'
 import { PaginaTablero } from '@/paginas/tablero'
 
 function useSeccion(): Seccion {
@@ -47,6 +48,7 @@ const PAGINAS: Record<Seccion, () => ReactNode> = {
   pedido: () => <PaginaPedido />,
   registro: () => <PaginaRegistro />,
   catalogos: () => <PaginaCatalogos />,
+  reglas: () => <PaginaReglas />,
   perfiles: () => <PaginaPerfiles />,
 }
 

@@ -6,6 +6,7 @@ import {
   ConciergeBellIcon,
   HouseIcon,
   ShoppingCartIcon,
+  SlidersHorizontalIcon,
   UsersIcon,
   type LucideIcon,
 } from 'lucide-react'
@@ -19,6 +20,7 @@ export const SECCIONES = [
   'pedido',
   'registro',
   'catalogos',
+  'reglas',
   'perfiles',
 ] as const
 export type Seccion = (typeof SECCIONES)[number]
@@ -75,6 +77,12 @@ export const INFO: Record<Seccion, InfoSeccion> = {
     titulo: 'Catálogos',
     descripcion: 'Insumos y proveedores con los que trabaja el restaurante.',
   },
+  reglas: {
+    etiqueta: 'Reglas y umbrales',
+    icono: SlidersHorizontalIcon,
+    titulo: 'Reglas y umbrales',
+    descripcion: 'Cuándo avisa el sistema: umbrales de cada regla, franjas de servicio y capacidad de la cocina.',
+  },
   perfiles: {
     etiqueta: 'Usuarios',
     icono: UsersIcon,
@@ -89,7 +97,7 @@ const MENU_COMPLETO: { grupo: string; secciones: Seccion[] }[] = [
   { grupo: 'Hoy', secciones: ['inicio', 'alertas', 'comandas'] },
   { grupo: 'Inventario', secciones: ['registro', 'pedido'] },
   { grupo: 'Análisis', secciones: ['tablero'] },
-  { grupo: 'Ajustes', secciones: ['catalogos', 'perfiles'] },
+  { grupo: 'Ajustes', secciones: ['catalogos', 'reglas', 'perfiles'] },
 ]
 
 /** Permiso que hace falta para ver cada sección (las demás las ve todo el mundo). */
@@ -101,8 +109,12 @@ const PERMISO_DE: Partial<Record<Seccion, Permiso>> = {
   catalogos: 'catalogos',
 }
 
+/** Secciones sólo para el gerente (la base también lo impone por RLS). */
+const SOLO_GERENTE: Seccion[] = ['reglas']
+
 export function menuPara(perfil: Pick<Perfil, 'rol' | 'permisos'>) {
   const visible = (s: Seccion) => {
+    if (SOLO_GERENTE.includes(s)) return perfil.rol === 'gerente'
     const permiso = PERMISO_DE[s]
     return perfil.rol === 'gerente' || !permiso || perfil.permisos.includes(permiso)
   }

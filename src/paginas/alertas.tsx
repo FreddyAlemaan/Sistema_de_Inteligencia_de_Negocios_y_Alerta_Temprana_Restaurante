@@ -49,6 +49,7 @@ const ACCIONES: Record<string, string[]> = {
   SOBRESTOCK: ['Se redujo el próximo pedido', 'Se promocionó en el menú'],
   SOBRECOMPRA: ['Se redujo el próximo pedido', 'Se usó primero en cocina'],
   SERVICIO_LENTO: ['Se priorizó la comanda', 'Se reforzó la cocina', 'Se avisó a la mesa'],
+  SATURACION_COCINA: ['Se priorizaron las comandas más antiguas', 'Se reforzó la cocina', 'Se pausó la toma de pedidos'],
 }
 
 type Vista = 'abiertas' | 'historial'
